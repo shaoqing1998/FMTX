@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f5f5f7"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 上部：频率显示（增高） -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="6"
+        android:background="@drawable/card_bg">
+
+        <!-- 状态灯（右上角） -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|top"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp">
+
+            <View
+                android:id="@+id/indicator"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/dot_off" />
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="待机"
+                android:textSize="13sp"
+                android:textColor="#888888"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <!-- 频率内容 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingHorizontal="40dp"
+            android:paddingVertical="16dp">
+
+            <!-- 标题置顶 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="频率"
+                android:textSize="14sp"
+                android:textColor="#888888" />
+
+            <!-- 内容居中 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="bottom">
+
+                    <TextView
+                        android:id="@+id/tv_freq"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="101.30"
+                        android:textSize="72sp"
+                        android:textColor="#5c6bc0"
+                        android:fontFamily="sans-serif-light" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MHz"
+                        android:textSize="20sp"
+                        android:textColor="#9fa8da"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginBottom="14dp" />
+                </LinearLayout>
+
+                <!-- 频率滑动条带 +/- 按钮 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginHorizontal="24dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/btn_freq_minus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/btn_adjust_bg"
+                        android:src="@drawable/ic_remove"
+                        android:scaleType="centerInside"
+                        android:contentDescription="频率减" />
+
+                    <SeekBar
+                        android:id="@+id/sb_freq"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="12dp"
+                        android:max="640"
+                        android:progress="506"
+                        android:progressDrawable="@drawable/seekbar_freq"
+                        android:thumb="@drawable/thumb_freq"
+                        android:splitTrack="false" />
+
+                    <ImageButton
+                        android:id="@+id/btn_freq_plus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/btn_adjust_bg"
+                        android:src="@drawable/ic_add"
+                        android:scaleType="centerInside"
+                        android:contentDescription="频率加" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginHorizontal="76dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="76.00"
+                        android:textSize="11sp"
+                        android:textColor="#aaaaaa" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="108.00"
+                        android:textSize="11sp"
+                        android:textColor="#aaaaaa"
+                        android:gravity="end" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 中部：功率 + 音频（高度收窄） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="4"
+        android:orientation="horizontal"
+        android:layout_marginVertical="12dp">
+
+        <!-- 功率控制卡片 -->
+        <!-- 功率控制卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="16dp"
+            android:layout_marginEnd="8dp">
+
+            <!-- 标题置顶 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="功率"
+                android:textSize="14sp"
+                android:textColor="#888888" />
+
+            <!-- 内容居中 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tv_power"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="124 dBμV"
+                    android:textSize="24sp"
+                    android:textColor="#5c6bc0"
+                    android:textStyle="bold" />
+
+                <!-- 功率滑动条带 +/- 按钮 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginHorizontal="40dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/btn_power_minus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/btn_adjust_bg"
+                        android:src="@drawable/ic_remove"
+                        android:scaleType="centerInside"
+                        android:contentDescription="功率减" />
+
+                    <SeekBar
+                        android:id="@+id/sb_power"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="12dp"
+                        android:max="27"
+                        android:progress="27"
+                        android:progressDrawable="@drawable/seekbar_freq"
+                        android:thumb="@drawable/thumb_freq"
+                        android:splitTrack="false" />
+
+                    <ImageButton
+                        android:id="@+id/btn_power_plus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/btn_adjust_bg"
+                        android:src="@drawable/ic_add"
+                        android:scaleType="centerInside"
+                        android:contentDescription="功率加" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>        <!-- 音频控制卡片 -->
+        <LinearLayout
+            android:layout_width="120dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginStart="8dp">
+
+            <!-- 标题置顶 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="音频"
+                android:textSize="14sp"
+                android:textColor="#888888" />
+
+            <!-- 内容居中 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageButton
+                    android:id="@+id/btn_mute"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/btn_mute_bg"
+                    android:src="@drawable/ic_sound_on"
+                    android:scaleType="centerInside"
+                    android:padding="12dp" />
+
+                <TextView
+                    android:id="@+id/tv_mute"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="开启"
+                    android:textSize="14sp"
+                    android:textColor="#66bb6a"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部：TX 按钮 -->
+    <Button
+        android:id="@+id/btn_power"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="28dp"
+        android:text="▶  TX"
+        android:textSize="32sp"
+        android:textColor="#ffffff"
+        android:textStyle="bold"
+        android:background="@drawable/btn_power_rect_off"
+        android:stateListAnimator="@null" />
+
+</LinearLayout>
